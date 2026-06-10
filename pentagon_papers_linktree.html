@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Pentagon Papers — Roundtable Prep Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f2ead8;color:#1a1208;font-family:'Libre Baskerville',serif;min-height:100vh;}
+
+/* MASTHEAD */
+.masthead{border-bottom:4px double #1a1208;padding:18px 0 12px;text-align:center;background:#f2ead8;position:relative;}
+.masthead-top{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#666;margin-bottom:8px;}
+.masthead h1{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(2.6rem,6vw,5rem);line-height:1;color:#1a1208;letter-spacing:0.02em;}
+.masthead-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:#555;margin-top:6px;letter-spacing:0.05em;}
+.masthead-rule{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px 0 0;}
+.masthead-rule span{font-size:18px;color:#1a1208;}
+.masthead-rule hr{flex:1;max-width:120px;border:none;border-top:1px solid #1a1208;}
+.stamp{display:inline-block;border:3px solid #8b1a1a;color:#8b1a1a;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.2em;padding:4px 12px;transform:rotate(-2deg);text-transform:uppercase;position:absolute;right:24px;top:28px;}
+
+/* DATELINE */
+.dateline{display:flex;justify-content:space-between;align-items:center;padding:6px 24px;border-bottom:1px solid #1a1208;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#555;background:#f2ead8;}
+
+/* TABS */
+.tabs{display:flex;border-bottom:3px double #1a1208;background:#f2ead8;overflow-x:auto;}
+.tab{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;padding:10px 20px;cursor:pointer;border-right:1px solid #ccc;white-space:nowrap;color:#555;background:transparent;border-top:none;border-left:none;border-bottom:none;letter-spacing:0.04em;transition:background 0.15s,color 0.15s;}
+.tab:hover{background:#e8dcc5;color:#1a1208;}
+.tab.active{background:#1a1208;color:#f2ead8;}
+
+/* PANELS */
+.panel{display:none;max-width:860px;margin:0 auto;padding:28px 24px 48px;}
+.panel.active{display:block;}
+
+/* SECTION HEADS */
+.col-head{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;border-top:3px solid #1a1208;border-bottom:1px solid #1a1208;padding:5px 0;margin-bottom:16px;color:#1a1208;}
+.deck{font-family:'IM Fell English',serif;font-style:italic;font-size:15px;line-height:1.7;color:#333;margin-bottom:20px;border-left:3px solid #8b1a1a;padding-left:14px;}
+
+/* ITINERARY */
+.itin-intro{font-family:'Playfair Display',serif;font-size:14px;line-height:1.7;color:#333;margin-bottom:24px;}
+.itin-grid{display:flex;flex-direction:column;gap:0;}
+.itin-row{display:flex;gap:0;position:relative;}
+.itin-row:not(:last-child)::after{content:'';position:absolute;left:52px;top:52px;bottom:0;width:1px;background:#bbb;}
+.itin-time-col{width:72px;flex-shrink:0;padding-top:14px;}
+.itin-time{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8b1a1a;letter-spacing:0.05em;}
+.itin-dot-col{width:28px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:16px;}
+.itin-dot{width:14px;height:14px;border-radius:50%;background:#1a1208;border:2px solid #f2ead8;box-shadow:0 0 0 1px #1a1208;flex-shrink:0;position:relative;z-index:1;}
+.itin-body{flex:1;padding:12px 0 24px 16px;}
+.itin-title{font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#1a1208;margin-bottom:4px;}
+.itin-duration{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#8b1a1a;margin-bottom:6px;}
+.itin-desc{font-size:13px;line-height:1.65;color:#444;}
+.itin-tip{display:inline-block;background:#1a1208;color:#f2ead8;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;padding:3px 8px;margin-top:8px;}
+
+/* LINK CARDS */
+.cards-grid{display:flex;flex-direction:column;gap:12px;}
+.card{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid #ccc;border-top:3px solid #1a1208;padding:14px 16px;text-decoration:none;color:#1a1208;transition:border-top-color 0.15s,box-shadow 0.15s;}
+.card:hover{border-top-color:#8b1a1a;box-shadow:2px 2px 0 #ccc;}
+.card-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#ddd;line-height:1;flex-shrink:0;width:36px;text-align:right;}
+.card-body{flex:1;}
+.card-type{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#8b1a1a;margin-bottom:3px;}
+.card-title{font-family:'Playfair Display',serif;font-weight:700;font-size:14px;line-height:1.35;color:#1a1208;margin-bottom:4px;}
+.card-desc{font-size:12px;line-height:1.55;color:#555;font-family:'Libre Baskerville',serif;}
+.card-arrow{flex-shrink:0;font-size:18px;color:#bbb;align-self:center;}
+
+/* PROS CONS */
+.proscons-lede{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;line-height:1.7;color:#333;margin-bottom:20px;}
+.resolution-box{background:#1a1208;color:#f2ead8;padding:16px 20px;margin-bottom:24px;border-left:4px solid #8b1a1a;}
+.resolution-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#bbb;margin-bottom:6px;}
+.resolution-q{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;line-height:1.6;color:#f2ead8;}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #1a1208;}
+@media(max-width:560px){.pc-grid{grid-template-columns:1fr;}}
+.pc-side{padding:20px 18px;}
+.pc-side.pro{border-right:1px solid #1a1208;}
+.pc-head{font-family:'Playfair Display',serif;font-weight:900;font-size:1rem;text-transform:uppercase;letter-spacing:0.1em;border-bottom:2px solid;padding-bottom:8px;margin-bottom:14px;}
+.pc-side.pro .pc-head{color:#1a5c2e;border-color:#1a5c2e;}
+.pc-side.con .pc-head{color:#8b1a1a;border-color:#8b1a1a;}
+.pc-point{display:flex;gap:10px;margin-bottom:14px;}
+.pc-n{font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;flex-shrink:0;width:20px;line-height:1.3;}
+.pc-side.pro .pc-n{color:#1a5c2e;}
+.pc-side.con .pc-n{color:#8b1a1a;}
+.pc-text{font-size:12px;line-height:1.6;color:#222;}
+.pc-cite{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;color:#888;margin-top:3px;font-style:italic;}
+
+/* SOCRATIC */
+.soc-intro{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;line-height:1.7;color:#333;margin-bottom:22px;}
+.soc-list{display:flex;flex-direction:column;gap:10px;}
+.soc-q{display:flex;gap:14px;background:#fff;border:1px solid #ccc;padding:14px 16px;}
+.soc-qnum{font-family:'UnifrakturMaguntia',cursive;font-size:2rem;color:#8b1a1a;line-height:1;flex-shrink:0;width:28px;}
+.soc-qtext{font-family:'IM Fell English',serif;font-size:14px;line-height:1.65;color:#1a1208;align-self:center;}
+
+/* BROCHURE TAB */
+.brochure-wrap{text-align:center;padding:32px 0 24px;}
+.brochure-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:#8b1a1a;margin-bottom:10px;}
+.brochure-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#1a1208;margin-bottom:8px;}
+.brochure-sub{font-family:'IM Fell English',serif;font-style:italic;font-size:14px;color:#555;margin-bottom:28px;line-height:1.6;}
+.brochure-btn{display:inline-block;background:#1a1208;color:#f2ead8;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;letter-spacing:0.08em;padding:14px 36px;text-decoration:none;border:2px solid #1a1208;transition:background 0.15s,color 0.15s;}
+.brochure-btn:hover{background:#f2ead8;color:#1a1208;}
+.brochure-divider{border:none;border-top:1px solid #ccc;margin:32px auto;max-width:400px;}
+.brochure-note{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#888;letter-spacing:0.06em;}
+.brochure-frame-wrap{margin:32px auto 0;max-width:700px;border:1px solid #ccc;background:#fff;}
+.brochure-frame-head{background:#1a1208;color:#f2ead8;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;}
+.brochure-frame-head a{color:#bbb;font-size:9px;text-decoration:none;letter-spacing:0.1em;}
+.brochure-frame-head a:hover{color:#f2ead8;}
+iframe.brochure-iframe{width:100%;height:520px;border:none;display:block;}
+
+/* ORNAMENT */
+.ornament{text-align:center;margin:24px 0 20px;font-size:16px;color:#bbb;letter-spacing:6px;}
+
+/* FOOTER */
+footer{border-top:3px double #1a1208;padding:16px 24px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#888;line-height:1.9;background:#f2ead8;}
+footer strong{color:#555;}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="stamp">Top Secret · Declassified</div>
+  <div class="masthead-top">Vietnam Roundtable · End of the Tunnel Unit · 1969–1982</div>
+  <h1>The Pentagon Papers</h1>
+  <div class="masthead-sub">A Socratic Seminar Prep Kit on Press Freedom &amp; National Security</div>
+  <div class="masthead-rule"><hr/><span>✦</span><hr/></div>
+</div>
+
+<!-- DATELINE -->
+<div class="dateline">
+  <span>Period 1 · EOT Roundtable</span>
+  <span>New York Times Co. v. United States, 403 U.S. 713 (1971)</span>
+  <span>30-Minute Socratic Seminar</span>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('itinerary',this)">I. Itinerary</button>
+  <button class="tab" onclick="switchTab('links',this)">II. Evidence &amp; Links</button>
+  <button class="tab" onclick="switchTab('proscons',this)">III. Pros &amp; Cons</button>
+  <button class="tab" onclick="switchTab('socratic',this)">IV. Socratic Questions</button>
+  <button class="tab" onclick="switchTab('brochure',this)">V. Brochure</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB I · ITINERARY (Socratic only)
+══════════════════════════════════════ -->
+<div id="tab-itinerary" class="panel active">
+
+  <div class="col-head">Session Itinerary · 30-Minute Socratic Seminar</div>
+
+  <p class="itin-intro">This is a <strong>Socratic seminar</strong> — not a lecture, not a debate. The panel's job is to ask questions, draw out evidence, and keep the conversation moving. Every student claim must be grounded in a source from the prep kit. The panel does not take sides.</p>
+
+  <div class="itin-grid">
+
+    <div class="itin-row">
+      <div class="itin-time-col"><div class="itin-time">0:00</div></div>
+      <div class="itin-dot-col"><div class="itin-dot"></div></div>
+      <div class="itin-body">
+        <div class="itin-title">The Hook — Show the Headline</div>
+        <div class="itin-duration">3 minutes · Opening</div>
+        <div class="itin-desc">Display the original <em>New York Times</em> front page from June 13, 1971. Read the headline aloud: <em>"Vietnam Archive: Pentagon Study Traces 3 Decades of Growing U.S. Involvement."</em> Let it sit for a moment. Then ask the opening question: <em>"What would you do if you learned your government had been lying about a war for 20 years?"</em> Take 2 brief responses — do not comment on them yet.</div>
+        <div class="itin-tip">Tip: image available in the National Archives exhibit — Links tab, card #2</div>
+      </div>
+    </div>
+
+    <div class="itin-row">
+      <div class="itin-time-col"><div class="itin-time">0:03</div></div>
+      <div class="itin-dot-col"><div class="itin-dot"></div></div>
+      <div class="itin-body">
+        <div class="itin-title">Context Brief — Setting the Stage</div>
+        <div class="itin-duration">5 minutes · Background</div>
+        <div class="itin-desc">Panel delivers a concise background: (1) What were the Pentagon Papers and who commissioned them? (2) Who was Daniel Ellsberg and why did he leak them? (3) What did the Supreme Court's 6–3 ruling in <em>NYT Co. v. U.S.</em> actually decide — focus on "prior restraint." Keep it tight. The class needs this foundation before the seminar opens.</div>
+        <div class="itin-tip">Tip: use Links cards #1 (the case), #2 (the Papers), and #3 (Griswold's article) as your source backbone</div>
+      </div>
+    </div>
+
+    <div class="itin-row">
+      <div class="itin-time-col"><div class="itin-time">0:08</div></div>
+      <div class="itin-dot-col"><div class="itin-dot"></div></div>
+      <div class="itin-body">
+        <div class="itin-title">Opening Round — Anchor Question</div>
+        <div class="itin-duration">5 minutes · Seminar</div>
+        <div class="itin-desc">Pose the central resolution question (see Pros &amp; Cons tab). Ask students to state their initial position and cite one source that supports it. Goal: get every student on record with a stance before the deeper discussion begins. Panel tracks who has spoken — call on quiet students by name.</div>
+        <div class="itin-tip">Tip: use Q1 from the Socratic Questions tab to open this round</div>
+      </div>
+    </div>
+
+    <div class="itin-row">
+      <div class="itin-time-col"><div class="itin-time">0:13</div></div>
+      <div class="itin-dot-col"><div class="itin-dot"></div></div>
+      <div class="itin-body">
+        <div class="itin-title">Deep Dive — Evidence &amp; Complexity</div>
+        <div class="itin-duration">10 minutes · Core Seminar</div>
+        <div class="itin-desc">Work through Q2–Q4 from the Socratic Questions tab. Let students respond to each other — the panel's only job here is to redirect, probe for evidence, and introduce a new question when the thread runs dry. Push for complexity: <em>"Can you find evidence that complicates your position?"</em> and <em>"What would the other side say to that?"</em></div>
+        <div class="itin-tip">Tip: if discussion stalls, the Hannah Arendt source (Links #4) on lying in politics always restarts the room</div>
+      </div>
+    </div>
+
+    <div class="itin-row">
+      <div class="itin-time-col"><div class="itin-time">0:23</div></div>
+      <div class="itin-dot-col"><div class="itin-dot"></div></div>
+      <div class="itin-body">
+        <div class="itin-title">Present-Day Connection</div>
+        <div class="itin-duration">4 minutes · Extension</div>
+        <div class="itin-desc">Use Q5 from the Socratic Questions tab. Bridge from 1971 to today: modern whistleblowers, classified leaks, press freedom rankings. Ask: <em>"Has the precedent set in 1971 made America more or less vulnerable to this question today?"</em> This is where abstract legal history becomes personally relevant to students.</div>
+        <div class="itin-tip">Tip: Harvard Law and National Affairs articles (Links #6 and #5) anchor the contemporary angle</div>
+      </div>
+    </div>
+
+    <div class="itin-row">
+      <div class="itin-time-col"><div class="itin-time">0:27</div></div>
+      <div class="itin-dot-col"><div class="itin-dot"></div></div>
+      <div class="itin-body">
+        <div class="itin-title">Closure — The 4 vs. 4 &amp; Exit</div>
+        <div class="itin-duration">3 minutes · Exit</div>
+        <div class="itin-desc">Reveal the Pros &amp; Cons chart. Panel reads the four points on each side without commentary. Every student writes one sentence on paper: <em>"The Court's decision did / did not harm national security because…"</em> Collect slips. Close with the question that remains unanswered: <em>"When the government lies, who gets to decide what the public deserves to know?"</em></div>
+        <div class="itin-tip">Tip: collect exit slips as evidence of engagement — submit to teacher with brochure copies</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB II · EVIDENCE & LINKS
+══════════════════════════════════════ -->
+<div id="tab-links" class="panel">
+
+  <div class="col-head">Evidence &amp; Resources</div>
+
+  <p class="deck">Every source below is cited in the seminar. Students should read or review at least two before the session. Panel members should know all of them. The case on Oyez is the single most important source — start there.</p>
+
+  <div class="cards-grid">
+
+    <a class="card" href="https://www.oyez.org/cases/1970/1873" target="_blank" rel="noopener">
+      <div class="card-num">★</div>
+      <div class="card-body">
+        <div class="card-type">Primary Source · Supreme Court · Start Here</div>
+        <div class="card-title">New York Times Co. v. United States (1971) — Oyez</div>
+        <div class="card-desc">The full 6–3 ruling, all concurrences and dissents, plus oral argument audio. This is the legal backbone of the entire seminar. Know what the Court actually decided — and what it deliberately left open — before anything else.</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" href="https://www.archives.gov/founding-docs/bill-of-rights-transcript#:~:text=Bill%20of%20Rights.%22-,Amendment%20I,for%20a%20redress%20of%20grievances" target="_blank" rel="noopener">
+      <div class="card-num">1</div>
+      <div class="card-body">
+        <div class="card-type">Primary Source · National Archives</div>
+        <div class="card-title">The First Amendment — Bill of Rights Transcript</div>
+        <div class="card-desc">The exact text of Amendment I. Anchor every press freedom argument here. What does it actually say — and, critically, what does it not say about national security exceptions?</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" href="https://www.archives.gov/research/pentagon-papers" target="_blank" rel="noopener">
+      <div class="card-num">2</div>
+      <div class="card-body">
+        <div class="card-type">Primary Source · National Archives</div>
+        <div class="card-title">The Pentagon Papers — Declassified Documents</div>
+        <div class="card-desc">The 47-volume top-secret DOD study on U.S. involvement in Vietnam, 1945–1968. The foundational primary source — what was actually leaked, what it revealed about government deception, and why Ellsberg believed the public had a right to see it.</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" href="https://www.washingtonpost.com/archive/opinions/1989/02/15/secrets-not-worth-keeping/a115a154-4c6f-41fd-816a-112dd9908115/" target="_blank" rel="noopener">
+      <div class="card-num">3</div>
+      <div class="card-body">
+        <div class="card-type">Opinion · Washington Post · 1989</div>
+        <div class="card-title">"Secrets Not Worth Keeping" — Erwin Griswold</div>
+        <div class="card-desc">Written by the Solicitor General who argued <em>against</em> the press in 1971. Eighteen years later, Griswold admitted the Papers caused no harm to national security. A stunning reversal — and essential for the national security side of the seminar.</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" href="https://forward.com/opinion/802270/hannah-arendt-trump-lying-in-politics-pentagon-papers/" target="_blank" rel="noopener">
+      <div class="card-num">4</div>
+      <div class="card-body">
+        <div class="card-type">Opinion · The Forward · Philosophy</div>
+        <div class="card-title">Hannah Arendt on Lying in Politics &amp; the Pentagon Papers</div>
+        <div class="card-desc">Philosopher Hannah Arendt wrote about the Papers as a case study in how governments construct political reality through systematic deception. Use this to elevate the seminar from legal argument to moral philosophy — what does it mean when a democracy lies to itself?</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" href="https://www.nationalaffairs.com/publications/detail/rethinking-the-pentagon-papers" target="_blank" rel="noopener">
+      <div class="card-num">5</div>
+      <div class="card-body">
+        <div class="card-type">Academic Article · National Affairs</div>
+        <div class="card-title">Rethinking the Pentagon Papers — National Affairs</div>
+        <div class="card-desc">A rigorous re-examination of the Papers' legal and political legacy. Challenges the conventional wisdom on both sides. Use for the extension portion of the seminar when students are ready for complexity beyond the original ruling.</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" href="https://hls.harvard.edu/today/the-pentagon-papers-case-today/" target="_blank" rel="noopener">
+      <div class="card-num">6</div>
+      <div class="card-body">
+        <div class="card-type">Legal Analysis · Harvard Law School</div>
+        <div class="card-title">The Pentagon Papers Case Today — Harvard Law</div>
+        <div class="card-desc">Harvard Law faculty reflect on what the 1971 ruling means in today's environment of digital leaks, surveillance, and press freedom battles. Bridges the historical case directly to the present-day connection portion of the seminar.</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" href="https://millercenter.org/the-presidency/educational-resources/first-domino-nixon-and-the-pentagon-papers" target="_blank" rel="noopener">
+      <div class="card-num">7</div>
+      <div class="card-body">
+        <div class="card-type">Educational Resource · Miller Center</div>
+        <div class="card-title">Nixon and the Pentagon Papers — Miller Center</div>
+        <div class="card-desc">Traces Nixon's reaction to the leak — the formation of the "Plumbers," the escalating abuse of power, and how the Papers set the chain of events that led directly to Watergate. Context for understanding the political stakes beyond just the court case.</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB III · PROS & CONS
+══════════════════════════════════════ -->
+<div id="tab-proscons" class="panel">
+
+  <div class="col-head">Seminar Closure · 4 Points Each Side</div>
+
+  <p class="proscons-lede">Reveal this chart at the close of the seminar. Students should be able to point to at least one source from the Evidence tab that supports each numbered point.</p>
+
+  <div class="resolution-box">
+    <div class="resolution-label">Central Resolution Question</div>
+    <div class="resolution-q">Does the Supreme Court's decision in <em>New York Times Co. v. United States</em> (1971) harm a government's capacity to conduct a war or safeguard the American people? How should the First Amendment right to freedom of the press intersect with the government's right to protect national security?</div>
+  </div>
+
+  <div class="pc-grid">
+    <div class="pc-side pro">
+      <div class="pc-head">For Press Freedom</div>
+      <div class="pc-point">
+        <div class="pc-n">I.</div>
+        <div class="pc-text">Four presidents deceived the public for over two decades about the war's unwinability. Publishing the Papers was democracy's self-correction — citizens cannot hold power accountable without accurate information.
+          <span class="pc-cite">Pentagon Papers (Archives, card #2); First Amendment text (card #1)</span>
+        </div>
+      </div>
+      <div class="pc-point">
+        <div class="pc-n">II.</div>
+        <div class="pc-text">Prior restraint is the most dangerous form of press suppression. All 6 majority justices agreed the government's burden to justify censoring a publication before it prints is nearly impossible to meet under the First Amendment.
+          <span class="pc-cite">NYT Co. v. U.S., 403 U.S. 713 — Oyez (★)</span>
+        </div>
+      </div>
+      <div class="pc-point">
+        <div class="pc-n">III.</div>
+        <div class="pc-text">Even the government's own lawyer later admitted no harm was done. Solicitor General Griswold, who argued against the press in 1971, wrote in 1989 that the Papers contained no secrets worth keeping.
+          <span class="pc-cite">Griswold, "Secrets Not Worth Keeping," Washington Post (card #3)</span>
+        </div>
+      </div>
+      <div class="pc-point">
+        <div class="pc-n">IV.</div>
+        <div class="pc-text">Arendt argued that systematic government lying destroys the shared factual reality democracy depends on. A press that can be silenced enables the very deception that makes self-government impossible.
+          <span class="pc-cite">Hannah Arendt on lying in politics (card #4)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc-side con">
+      <div class="pc-head">For National Security</div>
+      <div class="pc-point">
+        <div class="pc-n">I.</div>
+        <div class="pc-text">Publishing classified diplomatic communications endangered active negotiations with the Soviet Union and North Vietnam, risking prolonged conflict and additional American casualties during an ongoing war.
+          <span class="pc-cite">Solicitor General Griswold's 1971 oral argument — Oyez (★)</span>
+        </div>
+      </div>
+      <div class="pc-point">
+        <div class="pc-n">II.</div>
+        <div class="pc-text">The executive branch — not the press — has constitutional authority to evaluate genuine security threats. Courts and journalists cannot access the full intelligence picture needed to make that call.
+          <span class="pc-cite">Justice Burger &amp; Harlan dissents — Oyez (★); National Affairs (card #5)</span>
+        </div>
+      </div>
+      <div class="pc-point">
+        <div class="pc-n">III.</div>
+        <div class="pc-text">Nixon's reaction — the Plumbers unit, illegal wiretaps, break-ins — shows the ruling destabilized the executive in ways that caused enormous collateral damage to American democracy beyond the court case itself.
+          <span class="pc-cite">Nixon and the Pentagon Papers, Miller Center (card #7)</span>
+        </div>
+      </div>
+      <div class="pc-point">
+        <div class="pc-n">IV.</div>
+        <div class="pc-text">The precedent enables future leakers to expose genuinely operational secrets — troop movements, informant identities — by pointing to 1971 as legal cover. The ruling lacks a workable limiting principle.
+          <span class="pc-cite">Harvard Law reflective analysis (card #6); National Affairs (card #5)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament">— ✦ —</div>
+  <p style="font-family:'IM Fell English',serif;font-style:italic;font-size:13px;color:#555;text-align:center;">Exit slip: <em>"The Court's decision did / did not harm national security because…"</em> — one sentence, written by each student.</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB IV · SOCRATIC QUESTIONS
+══════════════════════════════════════ -->
+<div id="tab-socratic" class="panel">
+
+  <div class="col-head">Socratic Seminar · Discussion Prompts</div>
+
+  <p class="soc-intro">Use these five prompts in order — they escalate from foundational to philosophical to contemporary. Ground rule: every student response must cite at least one source from the Evidence tab. Panel moderates only — ask follow-ups, press for evidence, do not take sides.</p>
+
+  <div class="soc-list">
+
+    <div class="soc-q">
+      <div class="soc-qnum">Q1</div>
+      <div class="soc-qtext">Is the public's right to know about government deception more important than the risk of short-term national security harm? What specific evidence from the Papers or the Court's ruling supports your position?</div>
+    </div>
+
+    <div class="soc-q">
+      <div class="soc-qnum">Q2</div>
+      <div class="soc-qtext">Justice Black wrote that only a free and unrestrained press can effectively expose deception in government. Should that principle be near-absolute — even during an active war? Where, if anywhere, does the First Amendment draw the line?</div>
+    </div>
+
+    <div class="soc-q">
+      <div class="soc-qnum">Q3</div>
+      <div class="soc-qtext">Solicitor General Griswold argued forcefully against publication in 1971 — then admitted 18 years later that the Papers caused no harm. What does that reversal tell us about how governments justify secrecy? Does it change your view of the ruling?</div>
+    </div>
+
+    <div class="soc-q">
+      <div class="soc-qnum">Q4</div>
+      <div class="soc-qtext">Hannah Arendt argued that systematic lying by government destroys the shared reality democracy requires. If that is true, does the press have not just a right but a <em>duty</em> to publish — even classified material?</div>
+    </div>
+
+    <div class="soc-q">
+      <div class="soc-qnum">Q5</div>
+      <div class="soc-qtext">The 1971 ruling created a precedent that still governs press freedom today. Has it made America more or less vulnerable to the tensions between transparency and security? Point to a specific modern example to support your answer.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB V · BROCHURE
+══════════════════════════════════════ -->
+<div id="tab-brochure" class="panel">
+
+  <div class="col-head">Class Prep Brochure</div>
+
+  <div class="brochure-wrap">
+    <div class="brochure-label">Roundtable Prep Kit · Full Brochure</div>
+    <div class="brochure-title">The Pentagon Papers</div>
+    <div class="brochure-sub">The complete printed brochure for this Socratic seminar.<br/>Share this with the class before the session — or print two copies for the teacher.</div>
+    <a class="brochure-btn" href="https://canva.link/8lr16njcw19pe2y" target="_blank" rel="noopener">Open Full Brochure →</a>
+    <hr class="brochure-divider"/>
+    <div class="brochure-note">canva.link/8lr16njcw19pe2y &nbsp;·&nbsp; Print 2 copies for teacher submission</div>
+  </div>
+
+  <div class="brochure-frame-wrap">
+    <div class="brochure-frame-head">
+      <span>Brochure Preview — Canva</span>
+      <a href="https://canva.link/8lr16njcw19pe2y" target="_blank" rel="noopener">Open in new tab →</a>
+    </div>
+    <iframe class="brochure-iframe"
+      src="https://canva.link/8lr16njcw19pe2y"
+      title="Pentagon Papers Roundtable Brochure"
+      loading="lazy"
+      sandbox="allow-scripts allow-same-origin allow-popups">
+    </iframe>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Vietnam Roundtable · The End of the Tunnel (EOT) · 1969–1982</strong><br/>
+  Teacher Resources: Savvas Topic 17.4 · AP Classroom 8.8 · GALE (password: middle)<br/>
+  NJ Vietnam Veterans Memorial Foundation · njvvmf.org &nbsp;|&nbsp; ushistory.org/us/55.asp<br/>
+  Brochure: <a href="https://canva.link/8lr16njcw19pe2y" target="_blank" style="color:#888;">canva.link/8lr16njcw19pe2y</a>
+</footer>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
